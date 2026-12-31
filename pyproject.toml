@@ -1,0 +1,28 @@
+[build-system]
+requires = ["flit_core==4.2.0"]          # it needs nothing else
+build-backend = "flit_core.buildapi"
+
+[project]
+name = "workshed"
+dynamic = ["version"]
+description = "Run tests and builds on your spare machine, in a box that is shut off from your home network"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "Airon" }]
+keywords = ["remote", "tests", "builds", "sandbox", "ssh", "lima", "coding-agents"]
+classifiers = ["Environment :: Console", "Operating System :: MacOS", "Operating System :: POSIX :: Linux", "Topic :: Software Development :: Testing"]
+
+[project.scripts]
+workshed = "workshed.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 160
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "I"]
+per-file-ignores = { "tests/*" = ["E501"] }
